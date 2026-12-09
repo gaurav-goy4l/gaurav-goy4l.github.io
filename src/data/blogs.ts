@@ -16,7 +16,7 @@ export const blogs: BlogEntry[] = [
     title:
       "How I Went From Reading 0 to 30+ Books a Year (Without Forcing It)?",
     description:
-      "This artcile is a deep dive into my journey of reading 0 to 30+ books a year without forcing it.",
+      "How I built a reading habit that fit my life, and went from not reading to finishing more than 30 books a year.",
     url: "https://medium.com/@gaurav-goyal/how-i-went-from-reading-0-to-30-books-a-year-without-forcing-it-724c67f3e4db",
     platform: "medium",
     date: "2025-04-07",
@@ -26,7 +26,7 @@ export const blogs: BlogEntry[] = [
     title:
       "Testing Microservices Independently: A Deep Dive into Nock and WireMock",
     description:
-      "This article is a deep dive into my journey of testing microservices independently using Nock and WireMock.",
+      "Testing microservices in isolation with Nock and WireMock, without depending on every service being available.",
     url: "https://medium.com/safe-engineering/testing-microservices-independently-a-deep-dive-into-nock-and-wiremock-63d9fc86cf32",
     platform: "medium",
     date: "2023-11-19",
@@ -36,7 +36,7 @@ export const blogs: BlogEntry[] = [
     title:
       "Balancing Act: Choosing Between API E2E, Service-Level Integration, and UI E2E Tests using GenAI",
     description:
-      "This article is a deep dive into my journey of choosing between API E2E, Service-Level Integration, and UI E2E Tests using GenAI.",
+      "Choosing the right testing layer: the trade-offs between API end-to-end, service-level integration, and UI end-to-end tests, with help from GenAI.",
     url: "https://medium.com/safe-engineering/balancing-act-choosing-between-api-e2e-service-level-integration-and-ui-e2e-tests-using-genai-ef821fe99361",
     platform: "medium",
     date: "2024-10-28",

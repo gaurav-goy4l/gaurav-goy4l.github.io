@@ -121,6 +121,30 @@ Books are automatically sorted by read date (newest first) on the `/books` page.
 
 ---
 
+## 5. Projects and Homepage
+
+The homepage is `src/app/page.tsx`. It automatically shows the three newest
+articles, the latest reading note, and the latest travel story from the existing
+content sources above.
+
+Projects are listed at `/projects`. The featured Zuno card is shared by the
+homepage and project listing through `src/components/ZunoFeature.tsx`; its
+overview lives at `src/app/projects/zuno/page.tsx`. Keep the overview and feature
+card consistent when updating the project. The visual is a concept diagram, not
+an app screenshot. Only add demo, source, or download links when they are public.
+
+`/lifestyle` remains the URL for the Interests page, with `#reading`, `#markets`,
+and `#travel` sections. The markets section currently describes an interest, not
+published research. Replace that notice when adding real stock analyses; don't
+use fictional theses or sample financial results as personal work.
+
+Use your own travel photos through `coverImage`. Stories without a photo have a
+typographic location card rather than an unrelated stock image. Books without a
+`coverUrl` use a title-and-author reading-notes jacket, not a reproduction of the
+published cover.
+
+---
+
 ## 5. Social Links
 
 **File:** `src/components/Footer.tsx`

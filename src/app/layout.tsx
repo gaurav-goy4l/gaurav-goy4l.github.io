@@ -18,11 +18,11 @@ const manrope = Manrope({
 
 export const metadata: Metadata = {
   title: {
-    default: "Gaurav Goyal — SDET, DevOps & Traveler",
+    default: "Gaurav Goyal — Engineer, Builder & Curious Mind",
     template: "%s | Gaurav Goyal",
   },
   description:
-    "Portfolio of Gaurav Goyal — SDET specializing in DevOps, passionate traveler, and avid reader.",
+    "Software, small useful products, and ideas worth sharing. Explore Gaurav Goyal's projects, engineering writing, reading notes, and travels.",
 };
 
 export default function RootLayout({
@@ -41,8 +41,9 @@ export default function RootLayout({
       <body
         className={`${epilogue.variable} ${manrope.variable} font-body antialiased min-h-screen flex flex-col bg-background text-foreground selection:bg-primary selection:text-on-primary`}
       >
+        <a href="#main-content" className="skip-link">Skip to content</a>
         <Navbar />
-        <main className="flex-1">{children}</main>
+        <main id="main-content" tabIndex={-1} className="flex-1">{children}</main>
         <Footer />
       </body>
     </html>

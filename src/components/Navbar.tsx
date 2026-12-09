@@ -5,10 +5,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/resume", label: "Resume" },
-  { href: "/blogs", label: "Blogs" },
-  { href: "/lifestyle", label: "Lifestyle" },
+  { href: "/projects", label: "Projects" },
+  { href: "/blogs", label: "Writing" },
+  { href: "/lifestyle", label: "Interests" },
+  { href: "/resume", label: "Experience" },
 ];
 
 export default function Navbar() {
@@ -16,24 +16,27 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <nav className="fixed top-0 w-full z-50 bg-background/70 backdrop-blur-xl">
-      <div className="flex justify-between items-center px-6 md:px-12 py-6 max-w-screen-2xl mx-auto">
+    <nav aria-label="Main navigation" className="fixed top-0 w-full z-50 border-b border-outline-variant/20 bg-background/90 backdrop-blur-xl">
+      <div className="site-shell flex justify-between items-center py-6">
         <Link
           href="/"
-          className="text-2xl font-black tracking-[-0.04em] text-foreground font-headline uppercase"
+          aria-label="Gaurav Goyal, home"
+          className="text-lg font-semibold tracking-tight text-foreground font-headline"
         >
-          GG
+          Gaurav Goyal<span className="text-primary">.</span>
         </Link>
 
         <div className="hidden md:flex gap-10 items-center">
           {navLinks.map(({ href, label }) => {
             const isActive =
-              href === "/" ? pathname === "/" : pathname.startsWith(href);
+              pathname.startsWith(href) ||
+              (href === "/lifestyle" && ["/books", "/travel"].some((route) => pathname.startsWith(route)));
             return (
               <Link
                 key={href}
                 href={href}
-                className={`font-headline tracking-tighter font-bold uppercase text-sm transition-colors duration-300 ${
+                aria-current={isActive ? "page" : undefined}
+                className={`text-sm transition-colors duration-300 ${
                   isActive
                     ? "text-foreground border-b-2 border-primary-container pb-1"
                     : "text-muted hover:text-primary"
@@ -58,6 +61,8 @@ export default function Navbar() {
             className="md:hidden text-foreground"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle menu"
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation"
           >
             <span className="material-symbols-outlined text-2xl">
               {mobileOpen ? "close" : "menu"}
@@ -67,14 +72,16 @@ export default function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="md:hidden px-6 pb-6 space-y-4 border-t border-outline-variant/20">
+        <div id="mobile-navigation" className="md:hidden px-6 pb-6 space-y-4 border-t border-outline-variant/20">
           {navLinks.map(({ href, label }) => {
             const isActive =
-              href === "/" ? pathname === "/" : pathname.startsWith(href);
+              pathname.startsWith(href) ||
+              (href === "/lifestyle" && ["/books", "/travel"].some((route) => pathname.startsWith(route)));
             return (
               <Link
                 key={href}
                 href={href}
+                aria-current={isActive ? "page" : undefined}
                 onClick={() => setMobileOpen(false)}
                 className={`block font-headline tracking-tighter font-bold uppercase text-sm py-2 transition-colors ${
                   isActive ? "text-foreground" : "text-muted"

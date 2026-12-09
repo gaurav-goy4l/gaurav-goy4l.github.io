@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import PageHeader from "@/components/PageHeader";
 
 export const metadata: Metadata = {
   title: "Resume",
@@ -62,72 +63,55 @@ const experience = [
 const skills = [
   {
     name: "Test Automation",
-    level: "Expert",
-    percent: 95,
     tags: ["Playwright", "Cypress", "Jest", "TestCafe"],
   },
   {
     name: "DevOps & CI/CD",
-    level: "Advanced",
-    percent: 90,
     tags: ["Kubernetes", "Jenkins", "GitHub Actions", "Docker", "OpenTofu"],
   },
   {
     name: "API Testing",
-    level: "Expert",
-    percent: 92,
     tags: ["REST", "Go/Testify", "WireMock", "TypeScript"],
   },
   {
     name: "Infrastructure",
-    level: "Advanced",
-    percent: 82,
     tags: ["AWS CDK", "Microservices", "BrowserStack"],
   },
 ];
 
 export default function ResumePage() {
   return (
-    <div className="pt-32 pb-24">
+    <div className="pb-20">
       {/* Hero Header */}
-      <header className="max-w-screen-2xl mx-auto px-6 md:px-12 mb-24 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-        <div className="lg:col-span-8">
-          <span className="text-tertiary font-label text-sm tracking-[0.2em] uppercase block mb-4">
-            Professional Dossier
-          </span>
-          <h1 className="text-[clamp(3rem,8vw,6rem)] font-headline font-black leading-none tracking-[-0.04em] uppercase text-foreground">
-            Curating <br />
-            <span className="text-primary text-glow">Experiences.</span>
-          </h1>
+      <div className="site-shell mb-14 flex flex-wrap items-end justify-between gap-6">
+        <div className="[&_.page-header]:pb-0">
+          <PageHeader
+            eyebrow="The professional side"
+            title="Experience & expertise."
+            description="Quality engineering, test automation, and DevOps. A closer look at the systems I've worked on and the teams I've helped build."
+          />
         </div>
-        <div className="lg:col-span-4 flex flex-col items-start lg:items-end gap-6">
-          <p className="text-muted text-lg leading-relaxed lg:text-right max-w-md">
-            An SDET specializing in DevOps, focused on building robust test
-            infrastructure and reliable delivery pipelines.
-          </p>
           <a
             href="/resume/gaurav-goyal-resume.pdf"
             download
-            className="group flex items-center gap-3 bg-surface-container-high hover:bg-primary-container text-foreground px-8 py-4 rounded-md transition-all duration-300"
+            className="button-primary"
           >
-            <span className="material-symbols-outlined text-primary group-hover:text-on-primary-container">
+            <span aria-hidden="true" className="material-symbols-outlined">
               download
             </span>
-            <span className="font-label font-bold tracking-widest uppercase text-sm group-hover:text-on-primary-container">
+            <span className="font-label font-bold tracking-widest uppercase text-sm">
               Download PDF
             </span>
           </a>
-        </div>
-      </header>
+      </div>
 
       {/* Career Timeline Section */}
-      <section className="bg-surface-container-low py-32">
-        <div className="max-w-screen-2xl mx-auto px-6 md:px-12">
+      <section className="bg-surface-container-low py-16">
+        <div className="site-shell">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
             <div className="lg:col-span-4">
-              <h2 className="text-4xl font-headline font-bold uppercase tracking-tight text-foreground sticky top-32">
-                Career <br />
-                Evolution
+              <h2 className="section-title">
+                The career so far
               </h2>
               <div className="mt-8 p-8 bg-surface-container rounded-xl">
                 <div className="flex items-center gap-3 mb-3">
@@ -161,7 +145,7 @@ export default function ResumePage() {
                   />
                   <div className="flex flex-col md:flex-row md:justify-between items-start mb-4">
                     <div>
-                      <h3 className="text-2xl font-headline font-bold text-foreground uppercase">
+                      <h3 className="text-xl font-headline font-semibold text-foreground">
                         {role.title}
                       </h3>
                       <p className="text-primary font-label text-sm font-bold tracking-widest uppercase mt-1">
@@ -198,40 +182,30 @@ export default function ResumePage() {
       </section>
 
       {/* Technical Skills Section */}
-      <section className="max-w-screen-2xl mx-auto px-6 md:px-12 py-32">
-        <div className="flex flex-col lg:flex-row gap-24">
+      <section className="site-shell py-16">
+        <div className="flex flex-col lg:flex-row gap-12">
           <div className="lg:w-1/3">
-            <h2 className="text-4xl font-headline font-bold uppercase tracking-tight text-foreground mb-8">
-              Technical <br />
-              Arsenal
+            <h2 className="section-title mb-6">
+              Tools I work with
             </h2>
             <p className="text-muted leading-relaxed">
-              A synthesis of testing intuition and engineering precision. These
-              tools form the foundation of every quality initiative I lead.
+              The tools and technologies behind my testing, delivery, and
+              infrastructure work.
             </p>
           </div>
           <div className="lg:w-2/3 grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-16">
             {skills.map((skill) => (
               <div key={skill.name} className="space-y-6">
                 <div className="flex justify-between items-end">
-                  <span className="font-headline font-bold uppercase text-foreground">
+                  <span className="font-headline font-semibold text-foreground">
                     {skill.name}
                   </span>
-                  <span className="text-primary font-label text-xs tracking-widest uppercase">
-                    {skill.level} / {skill.percent}%
-                  </span>
-                </div>
-                <div className="h-1 w-full bg-surface-container-high rounded-full overflow-hidden">
-                  <div
-                    className="h-full bg-linear-to-r from-primary-container to-primary"
-                    style={{ width: `${skill.percent}%` }}
-                  />
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {skill.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="px-3 py-1 bg-surface-container-highest text-[10px] font-bold uppercase tracking-widest text-muted rounded"
+                      className="topic-tag"
                     >
                       {tag}
                     </span>
@@ -244,9 +218,9 @@ export default function ResumePage() {
       </section>
 
       {/* PDF Embed */}
-      <section className="max-w-screen-2xl mx-auto px-6 md:px-12 mb-32">
+      <section className="site-shell mb-16">
         <div className="flex justify-between items-baseline mb-12">
-          <h2 className="text-4xl font-headline font-bold tracking-tight">
+          <h2 className="section-title">
             Full Resume
           </h2>
           <div className="h-px grow mx-8 bg-surface-container-highest" />
@@ -280,25 +254,24 @@ export default function ResumePage() {
       </section>
 
       {/* CTA Section */}
-      <section className="max-w-screen-2xl mx-auto px-6 md:px-12 mt-24">
-        <div className="relative bg-surface-container-low rounded-xl p-16 overflow-hidden flex flex-col items-center text-center">
+      <section className="site-shell">
+        <div className="contact-panel relative rounded-xl p-10 overflow-hidden flex flex-col items-center text-center">
           <div className="absolute inset-0 bg-linear-to-br from-primary-container/10 via-transparent to-transparent" />
-          <h2 className="relative text-3xl md:text-5xl font-headline font-black uppercase mb-6 text-foreground leading-tight">
-            Ready to build something <br />
-            <span className="text-primary">monumental?</span>
+          <h2 className="relative section-title mb-6">
+            Let&apos;s compare notes.
           </h2>
           <p className="relative text-muted max-w-xl mb-12">
-            I am currently open to high-impact collaborations and leadership
-            roles in innovative digital spaces.
+            Find me on LinkedIn for conversations about engineering,
+            building useful products, and the work behind them.
           </p>
           <div className="relative flex flex-col md:flex-row gap-4">
             <a
               href="https://www.linkedin.com/in/gaurav-goyal-4a850a173/"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-primary-container text-on-primary-container px-12 py-5 rounded-md font-label font-bold tracking-widest uppercase text-sm transition-transform active:scale-95"
+              className="button-primary"
             >
-              Start a Conversation
+              Connect on LinkedIn
             </a>
             <a
               href="/resume/gaurav-goyal-resume.pdf"
